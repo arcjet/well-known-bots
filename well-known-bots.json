@@ -22186,28 +22186,5 @@
     },
     "url": "https://sofya.co/bot",
     "description": "Sofya-User. Fetches a single page when a Sofya user, or an AI agent acting for them, asks for it."
-  },
-  {
-    "id": "fontscan-bot",
-    "categories": [
-      "monitor"
-    ],
-    "operator": "fontscan.net",
-    "pattern": {
-      "accepted": [
-        "FontScanBot\\/"
-      ],
-      "forbidden": []
-    },
-    "addition_date": "2026/11/30",
-    "verification": [],
-    "instances": {
-      "accepted": [
-        "Mozilla/5.0 (compatible; FontScanBot/2.0; +https://fontscan.net/fontscanbot; info@fontscan.net)"
-      ],
-      "rejected": []
-    },
-    "url": "https://fontscan.net/fontscanbot",
-    "description": "FontScanBot. Checks publicly visible pages for the fonts they use, for font licence compliance."
   }
 ]
