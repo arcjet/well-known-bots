@@ -22046,5 +22046,168 @@
     },
     "url": "https://echelongraph.io/bot",
     "description": "EchelonGraph Radar. Checks the reachability, HTTP status, TLS configuration and response time of public websites and publishes the results. Requests are signed with Web Bot Auth."
+  },
+  {
+    "id": "keenable-bot",
+    "categories": [
+      "ai",
+      "search-engine"
+    ],
+    "operator": "keenable.ai",
+    "pattern": {
+      "accepted": [
+        "KeenableBot\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/11/30",
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://app.keenable.ai/bot/keenablebot.json",
+            "selector": "$.prefixes[*][\"ipv6Prefix\",\"ipv4Prefix\"]"
+          }
+        ]
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.ai/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://keenable.ai/bot",
+    "description": "KeenableBot. Crawls pages for Keenable's search index for AI agents."
+  },
+  {
+    "id": "keenable-user",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "keenable.ai",
+    "pattern": {
+      "accepted": [
+        "Keenable-User\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/11/30",
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://app.keenable.ai/bot/keenable-user.json",
+            "selector": "$.prefixes[*][\"ipv6Prefix\",\"ipv4Prefix\"]"
+          }
+        ]
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Keenable-User/1.0; +https://keenable.ai/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://keenable.ai/bot",
+    "description": "Keenable-User. Fetches a page when a Keenable user or their agent asks for it."
+  },
+  {
+    "id": "sofya-bot",
+    "categories": [
+      "ai",
+      "search-engine"
+    ],
+    "operator": "sofya.co",
+    "pattern": {
+      "accepted": [
+        "SofyaBot\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/11/30",
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://sofya.co/bot/ips.json",
+            "selector": "$.prefixes[*][\"ipv6Prefix\",\"ipv4Prefix\"]"
+          }
+        ]
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "SofyaBot/1.0 (+https://sofya.co/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://sofya.co/bot",
+    "description": "SofyaBot. Crawls pages for Sofya's search index."
+  },
+  {
+    "id": "sofya-user",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "sofya.co",
+    "pattern": {
+      "accepted": [
+        "Sofya-User\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/11/30",
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://sofya.co/bot/user-ips.json",
+            "selector": "$.prefixes[*][\"ipv6Prefix\",\"ipv4Prefix\"]"
+          }
+        ]
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Sofya-User/1.0 (+https://sofya.co/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://sofya.co/bot",
+    "description": "Sofya-User. Fetches a single page when a Sofya user, or an AI agent acting for them, asks for it."
+  },
+  {
+    "id": "fontscan-bot",
+    "categories": [
+      "monitor"
+    ],
+    "operator": "fontscan.net",
+    "pattern": {
+      "accepted": [
+        "FontScanBot\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/11/30",
+    "verification": [],
+    "instances": {
+      "accepted": [
+        "Mozilla/5.0 (compatible; FontScanBot/2.0; +https://fontscan.net/fontscanbot; info@fontscan.net)"
+      ],
+      "rejected": []
+    },
+    "url": "https://fontscan.net/fontscanbot",
+    "description": "FontScanBot. Checks publicly visible pages for the fonts they use, for font licence compliance."
   }
 ]
