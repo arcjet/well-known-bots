@@ -22186,5 +22186,48 @@
     },
     "url": "https://sofya.co/bot",
     "description": "Sofya-User. Fetches a single page when a Sofya user, or an AI agent acting for them, asks for it."
+  },
+  {
+    "id": "conare-bot",
+    "categories": [
+      "ai",
+      "search-engine"
+    ],
+    "operator": "conare.ai",
+    "pattern": {
+      "accepted": [
+        "ConareBot\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/12/01",
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://conare.ai/conarebot.json",
+            "selector": "$.prefixes[*][\"ipv6Prefix\",\"ipv4Prefix\"]"
+          }
+        ]
+      },
+      {
+        "type": "dns",
+        "masks": [
+          "crawl-***-***-***-***.bot.conare.ai"
+        ]
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Mozilla/5.0 (compatible; ConareBot/1.0; +https://docs.conare.ai/web)"
+      ],
+      "rejected": [
+        "conare-parse/1 (+https://conare.ai)"
+      ]
+    },
+    "url": "https://docs.conare.ai/web",
+    "description": "ConareBot. Crawls public pages for Conare's search index for AI agents; search results are passages of at most 2,000 characters with a link to the source page. Not used to train models."
   }
 ]
