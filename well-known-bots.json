@@ -22229,5 +22229,35 @@
     },
     "url": "https://docs.conare.ai/web",
     "description": "ConareBot. Crawls public pages for Conare's search index for AI agents; search results are passages of at most 2,000 characters with a link to the source page. Not used to train models."
+  },
+  {
+    "id": "cookierocks-crawler",
+    "categories": [
+      "monitor"
+    ],
+    "operator": "cookierocks.com",
+    "pattern": {
+      "accepted": [
+        "CookieRocksBot\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/11/27",
+    "url": "https://cookierocks.com/bot/",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://cookierocks.com/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "CookieRocksBot/1.0 (+https://cookierocks.com/bot/)"
+      ],
+      "rejected": []
+    },
+    "aliases": [
+      "CookieRocksBot"
+    ]
   }
 ]
