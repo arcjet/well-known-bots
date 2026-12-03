@@ -22259,5 +22259,71 @@
     "aliases": [
       "CookieRocksBot"
     ]
+  },
+  {
+    "id": "middlenetwork-user",
+    "categories": [
+      "monitor"
+    ],
+    "operator": "middle.network",
+    "pattern": {
+      "accepted": [
+        "MiddleNetwork-User\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/12/03",
+    "url": "https://middle.network/bot/user/",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://user-bot.middle.network/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "MiddleNetwork-User/1.0 (+https://middle.network/bot/)"
+      ],
+      "rejected": [
+        "MiddleNetwork-Check/1.0 (+https://middle.network/bot/)"
+      ]
+    },
+    "aliases": [
+      "MiddleNetwork-User"
+    ],
+    "description": "MiddleNetwork-User. User-requested on-demand diagnostic fetcher for middle.network (intermediary access). Only contacts a domain or URL explicitly submitted by a human visitor, API caller, or MCP client; immediate diagnostic use only, no page body storage or AI training."
+  },
+  {
+    "id": "middlenetwork-check",
+    "categories": [
+      "monitor"
+    ],
+    "operator": "middle.network",
+    "pattern": {
+      "accepted": [
+        "MiddleNetwork-Check\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/12/03",
+    "url": "https://middle.network/bot/check/",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://check-bot.middle.network/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "MiddleNetwork-Check/1.0 (+https://middle.network/bot/)"
+      ],
+      "rejected": [
+        "MiddleNetwork-User/1.0 (+https://middle.network/bot/)"
+      ]
+    },
+    "aliases": [
+      "MiddleNetwork-Check"
+    ],
+    "description": "MiddleNetwork-Check. Operator-initiated scheduled website header checker for middle.network (direct access). Fetches GET /robots.txt first and sends at most one HEAD request to inspect public HTTPS response headers; immediate diagnostic use only, no page body reads, crawling, or AI training."
   }
 ]
