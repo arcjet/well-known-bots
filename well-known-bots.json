@@ -22325,5 +22325,37 @@
       "MiddleNetwork-Check"
     ],
     "description": "MiddleNetwork-Check. Operator-initiated scheduled website header checker for middle.network (direct access). Fetches GET /robots.txt first and sends at most one HEAD request to inspect public HTTPS response headers; immediate diagnostic use only, no page body reads, crawling, or AI training."
+  },
+  {
+    "id": "metricsmine",
+    "categories": [
+      "optimizer"
+    ],
+    "operator": "metricsmine.com",
+    "pattern": {
+      "accepted": [
+        "metricsmine\\/"
+      ],
+      "forbidden": []
+    },
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://app.metricsmine.com/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)",
+        "metricsmine/1.0 (+https://www.metricsmine.com/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://www.metricsmine.com/bot",
+    "aliases": [
+      "metricsmine"
+    ],
+    "addition_date": "2026/12/15",
+    "description": "On-page SEO analyzer. Fetches pages its users ask it to check and crawls the sites they added. Obeys robots.txt and Crawl-delay; every request is signed with Web Bot Auth."
   }
 ]
