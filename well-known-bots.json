@@ -22357,5 +22357,61 @@
     ],
     "addition_date": "2026/12/15",
     "description": "On-page SEO analyzer. Fetches pages its users ask it to check and crawls the sites they added. Obeys robots.txt and Crawl-delay; every request is signed with Web Bot Auth."
+  },
+  {
+    "id": "scanmyseo-crawler",
+    "categories": [
+      "optimizer"
+    ],
+    "operator": "scanmyseo.com",
+    "pattern": {
+      "accepted": [
+        "ScanMySEO\\/"
+      ],
+      "forbidden": []
+    },
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://www.scanmyseo.com/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 ScanMySEO/1.0 (+https://www.scanmyseo.com)"
+      ],
+      "rejected": [
+        "ScanMySEO-Preview/1.0 (+https://www.scanmyseo.com/about/how-it-works)"
+      ]
+    },
+    "url": "https://www.scanmyseo.com/cozmo-bot",
+    "aliases": [
+      "Cozmo"
+    ],
+    "addition_date": "2026/12/16",
+    "description": "Cozmo, the ScanMySEO website audit crawler. Crawls a site only when its owner or an authorised user requests an audit. Obeys robots.txt (token ScanMySEO) and Crawl-delay; requests from its HTTP client are signed with Web Bot Auth, requests from its headless Chrome renderer are not yet signed."
+  },
+  {
+    "id": "scanmyseo-preview",
+    "categories": [
+      "optimizer"
+    ],
+    "operator": "scanmyseo.com",
+    "pattern": {
+      "accepted": [
+        "ScanMySEO-Preview\\/"
+      ],
+      "forbidden": []
+    },
+    "verification": [],
+    "instances": {
+      "accepted": [
+        "ScanMySEO-Preview/1.0 (+https://www.scanmyseo.com/about/how-it-works)"
+      ],
+      "rejected": []
+    },
+    "url": "https://www.scanmyseo.com/cozmo-bot",
+    "addition_date": "2026/12/16",
+    "description": "ScanMySEO staff preview checker. Fetches robots.txt and at most 3 public HTTPS pages (12 requests) of a site per check; no crawling, cookies or AI training."
   }
 ]
