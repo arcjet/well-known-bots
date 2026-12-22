@@ -22413,5 +22413,33 @@
     "url": "https://www.scanmyseo.com/cozmo-bot",
     "addition_date": "2026/12/16",
     "description": "ScanMySEO staff preview checker. Fetches robots.txt and at most 3 public HTTPS pages (12 requests) of a site per check; no crawling, cookies or AI training."
+  },
+  {
+    "id": "parsebot",
+    "categories": [
+      "tool"
+    ],
+    "operator": "parseapi.com",
+    "pattern": {
+      "accepted": [
+        "Parsebot\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/12/22",
+    "url": "https://parseapi.com/bot",
+    "description": "Parsebot is ParseAPI’s web crawler. It identifies website technologies and helps keep ParseAPI’s data up to date.",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://parseapi.com/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Parsebot/1.0 (+https://parseapi.com/bot; hello@parseapi.com)"
+      ],
+      "rejected": []
+    }
   }
 ]
