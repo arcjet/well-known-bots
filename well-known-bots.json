@@ -22413,5 +22413,33 @@
     "url": "https://www.scanmyseo.com/cozmo-bot",
     "addition_date": "2026/12/16",
     "description": "ScanMySEO staff preview checker. Fetches robots.txt and at most 3 public HTTPS pages (12 requests) of a site per check; no crawling, cookies or AI training."
+  },
+  {
+    "id": "inline-check-monitor",
+    "categories": [
+      "monitor"
+    ],
+    "operator": "useinline.app",
+    "pattern": {
+      "accepted": [
+        "Inline-Check\\/"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/12/28",
+    "url": "https://useinline.app/docs/checks",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://queue.useinline.app/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Inline-Check/1.0 (+https://useinline.app/docs/checks)"
+      ],
+      "rejected": []
+    },
+    "description": "Checks how fast a customer's own site answers, for the Inline virtual waiting room"
   }
 ]
