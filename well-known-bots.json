@@ -10526,7 +10526,18 @@
       "forbidden": []
     },
     "addition_date": "2020/03/02",
-    "verification": [],
+    "verification": [
+      {
+        "type": "ip",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json",
+            "selector": "$.prefixes[*].ipv4Prefix"
+          }
+        ]
+      }
+    ],
     "instances": {
       "accepted": [
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like Gecko) Version/8.0.2 Safari/600.2.5 (Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)"
@@ -15921,7 +15932,18 @@
       "MistralAIUser"
     ],
     "addition_date": "2026/08/18",
-    "verification": []
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://mistral.ai/mistralai-user-ips.json",
+            "selector": "$.prefixes[*].ipv4Prefix"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mistral-ai-index",
@@ -15947,7 +15969,18 @@
       "MistralAIIndex"
     ],
     "addition_date": "2026/08/18",
-    "verification": []
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://mistral.ai/mistralai-index-ips.json",
+            "selector": "$.prefixes[*].ipv4Prefix"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mistral-ai-training",
@@ -16338,7 +16371,18 @@
       "AmznSearchBot"
     ],
     "addition_date": "2026/08/18",
-    "verification": []
+    "verification": [
+      {
+        "type": "ip",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json",
+            "selector": "$.prefixes[*].ipv4Prefix"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "amazon-user",
@@ -16365,7 +16409,18 @@
       "AmznUser"
     ],
     "addition_date": "2026/08/18",
-    "verification": []
+    "verification": [
+      {
+        "type": "ip",
+        "sources": [
+          {
+            "type": "http-json",
+            "url": "https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json",
+            "selector": "$.prefixes[*].ipv4Prefix"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "amazon-bedrock-agentcore-browser",
@@ -16992,10 +17047,53 @@
       "forbidden": []
     },
     "addition_date": "2026/08/18",
-    "verification": [],
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-text",
+            "url": "https://www.linkup.so/linkupbot-ips.txt"
+          }
+        ]
+      }
+    ],
     "instances": {
       "accepted": [
         "LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.so/bot; bot@linkup.so)"
+      ],
+      "rejected": []
+    },
+    "url": "https://www.linkup.so/bot"
+  },
+  {
+    "id": "linkup-user",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "linkup.so",
+    "pattern": {
+      "accepted": [
+        "Linkup-User"
+      ],
+      "forbidden": []
+    },
+    "addition_date": "2026/12/24",
+    "verification": [
+      {
+        "type": "cidr",
+        "sources": [
+          {
+            "type": "http-text",
+            "url": "https://www.linkup.so/linkup-user-ips.txt"
+          }
+        ]
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "Linkup-User/1.0 (+https://www.linkup.so/bot; bot@linkup.so)"
       ],
       "rejected": []
     },
