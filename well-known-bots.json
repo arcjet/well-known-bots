@@ -22562,5 +22562,26 @@
     "url": "https://geordy.ai/bot",
     "addition_date": "2026/12/23",
     "description": "Fetches only sites a Geordy customer has added to their account, to build AI-readable copies of their pages. Obeys robots.txt."
+  },
+  {
+    "id": "justcopy-agent",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "justcopy.ai",
+    "pattern": {
+      "accepted": [],
+      "forbidden": []
+    },
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://justcopy.ai/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "url": "https://justcopy.ai/agent",
+    "addition_date": "2026/12/30",
+    "description": "JustCopy's personal AI agent: a cloud browser acting for one signed-in person. Signature-only (Web Bot Auth); no stable User-Agent."
   }
 ]
