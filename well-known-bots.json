@@ -22583,5 +22583,36 @@
     "url": "https://justcopy.ai/agent",
     "addition_date": "2026/12/30",
     "description": "JustCopy's personal AI agent: a cloud browser acting for one signed-in person. Signature-only (Web Bot Auth); no stable User-Agent."
+  },
+  {
+    "id": "package-tracker-bot",
+    "categories": [
+      "tool"
+    ],
+    "operator": "starthrop.com",
+    "pattern": {
+      "accepted": [
+        "PackageTrackerBot\\/"
+      ],
+      "forbidden": []
+    },
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://starthrop.com/.well-known/http-message-signatures-directory"
+      }
+    ],
+    "instances": {
+      "accepted": [
+        "PackageTrackerBot/1.0 (+https://starthrop.com/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://starthrop.com/bot",
+    "aliases": [
+      "PackageTrackerBot"
+    ],
+    "addition_date": "2026/12/23",
+    "description": "Tracking engine of Package Tracker by Starthrop Dynamics. Reads a carrier's public tracking page or endpoint when a person asks for an update on their own parcel, and from time to time until it is delivered. Does not crawl or index websites, does not train AI models, and never solves or skips CAPTCHAs or anti-bot challenges."
   }
 ]
