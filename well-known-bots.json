@@ -22539,5 +22539,28 @@
       ],
       "rejected": []
     }
+  },
+  {
+    "id": "geordy-crawler",
+    "categories": [
+      "optimizer"
+    ],
+    "operator": "geordy.ai",
+    "pattern": {
+      "accepted": [
+        "GeordyBot\\/"
+      ],
+      "forbidden": []
+    },
+    "verification": [],
+    "instances": {
+      "accepted": [
+        "GeordyBot/1.0 (+https://geordy.ai/bot)"
+      ],
+      "rejected": []
+    },
+    "url": "https://geordy.ai/bot",
+    "addition_date": "2026/12/23",
+    "description": "Fetches only sites a Geordy customer has added to their account, to build AI-readable copies of their pages. Obeys robots.txt."
   }
 ]
