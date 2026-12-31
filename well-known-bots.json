@@ -22583,5 +22583,69 @@
     "url": "https://justcopy.ai/agent",
     "addition_date": "2026/12/30",
     "description": "JustCopy's personal AI agent: a cloud browser acting for one signed-in person. Signature-only (Web Bot Auth); no stable User-Agent."
+  },
+  {
+    "id": "openai-codex-browser",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "openai.com",
+    "pattern": {
+      "accepted": [],
+      "forbidden": []
+    },
+    "verification": [],
+    "url": "https://openai.com/codex/",
+    "addition_date": "2026/12/31",
+    "description": "OpenAI Codex browser agent. Drives a standard browser with no distinct User-Agent; identified by client-side browser markers."
+  },
+  {
+    "id": "browser-use",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "browser-use.com",
+    "pattern": {
+      "accepted": [],
+      "forbidden": []
+    },
+    "verification": [],
+    "url": "https://browser-use.com/",
+    "addition_date": "2026/12/31",
+    "description": "Browser Use AI browser automation agent. Drives a standard browser with no distinct User-Agent; identified by client-side browser markers."
+  },
+  {
+    "id": "anthropic-claude-chrome",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "anthropic.com",
+    "pattern": {
+      "accepted": [],
+      "forbidden": []
+    },
+    "verification": [],
+    "url": "https://claude.ai/",
+    "addition_date": "2026/12/31",
+    "description": "Claude in Chrome browser agent. Acts inside the user's Chrome browser with no distinct User-Agent; identified by client-side browser markers."
+  },
+  {
+    "id": "perplexity-comet",
+    "categories": [
+      "ai",
+      "ai-agent"
+    ],
+    "operator": "perplexity.ai",
+    "pattern": {
+      "accepted": [],
+      "forbidden": []
+    },
+    "verification": [],
+    "url": "https://www.perplexity.ai/comet",
+    "addition_date": "2026/12/31",
+    "description": "Perplexity Comet browser assistant. Acts inside a Chromium browser with no distinct User-Agent; identified by client-side browser markers."
   }
 ]

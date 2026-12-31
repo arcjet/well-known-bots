@@ -236,6 +236,33 @@ test("check mode rejects a botnet that claims verification or a forbidden patter
   }
 });
 
+test("check mode accepts a browser-marker ai-agent with no User-Agent pattern and no verification", (t) => {
+  const result = fixture(t, {
+    categories: ["ai", "ai-agent"],
+    pattern: { accepted: [], forbidden: [] },
+    verification: [],
+    instances: undefined,
+  }).run("--check");
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("check mode rejects a patternless ai-agent with forbidden patterns, non-signature verification, or instances", (t) => {
+  for (const changes of [
+    { pattern: { accepted: [], forbidden: ["TestBot"] } },
+    { verification: [{ type: "ip", ips: ["192.0.2.1"] }] },
+    { instances: { accepted: [], rejected: [] } },
+  ]) {
+    const result = fixture(t, {
+      categories: ["ai", "ai-agent"],
+      pattern: { accepted: [], forbidden: [] },
+      verification: [],
+      instances: undefined,
+      ...changes,
+    }).run("--check");
+    assert.equal(result.status, 1, `${JSON.stringify(changes)}: ${result.stderr}`);
+  }
+});
+
 test("check mode rejects User-Agent instances for signature-only bots", (t) => {
   for (const instances of [
     { accepted: ["AnyBot/1"], rejected: [] },
@@ -250,7 +277,7 @@ test("check mode rejects User-Agent instances for signature-only bots", (t) => {
       instances,
     }).run("--check");
     assert.equal(result.status, 1, result.stderr);
-    assert.match(result.stderr, /signature-only bot cannot have User-Agent instances/);
+    assert.match(result.stderr, /cannot have User-Agent instances/);
   }
 });
 

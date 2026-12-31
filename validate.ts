@@ -156,8 +156,11 @@ if (process.argv[2] === "--generate") {
             process.exit(1);
         }
         // A botnet has no User-Agent: IP reputation data names it, and nothing
-        // verifies it. Every other bot without a pattern is signature-only.
+        // verifies it. A browser-marker AI agent drives a standard browser with
+        // no distinct User-Agent and no cryptographic verification. Every other
+        // bot without a pattern is signature-only.
         const isBotnet = item.categories.includes("botnet");
+        const isAiAgent = item.categories.includes("ai-agent");
         if (isBotnet &&
             (item.pattern.accepted.length !== 0 ||
                 item.pattern.forbidden.length !== 0 ||
@@ -166,17 +169,19 @@ if (process.argv[2] === "--generate") {
             console.error("A botnet has no User-Agent patterns, no instances and no verification:", item);
             process.exit(1);
         }
+        const hasSignatureVerification = item.verification.some((verify) =>
+            isRecord(verify) &&
+            (verify.type === "web-bot-auth" || verify.type === "poppy"));
         if (item.pattern.accepted.length === 0 &&
             (item.pattern.forbidden.length !== 0 ||
                 !(isBotnet
                     ? item.verification.length === 0
-                    : item.verification.some((verify) => isRecord(verify) &&
-                        (verify.type === "web-bot-auth" || verify.type === "poppy"))))) {
-            console.error("A bot without a User-Agent pattern needs Web Bot Auth or Poppy verification (or, for a botnet, no verification) and no forbidden patterns:", item);
+                    : hasSignatureVerification || (isAiAgent && item.verification.length === 0)))) {
+            console.error("A bot without a User-Agent pattern needs Web Bot Auth or Poppy verification (or, for a botnet or browser-marker AI agent, no verification) and no forbidden patterns:", item);
             process.exit(1);
         }
         if (item.pattern.accepted.length === 0 && typeof item.instances !== "undefined") {
-            console.error("A signature-only bot cannot have User-Agent instances:", item);
+            console.error("A signature-only or patternless bot cannot have User-Agent instances:", item);
             process.exit(1);
         }
         for (const verify of item.verification) {

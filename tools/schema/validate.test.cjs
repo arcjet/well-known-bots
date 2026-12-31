@@ -161,6 +161,31 @@ test("rejects every other botnet shape", (t) => {
   }
 });
 
+test("accepts a browser-marker ai-agent with no patterns, instances or verification", (t) => {
+  const result = validateFixture(t, {
+    categories: ["ai", "ai-agent"],
+    pattern: { accepted: [], forbidden: [] },
+    verification: [],
+  });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("rejects a patternless ai-agent with forbidden patterns, non-signature verification, or instances", (t) => {
+  for (const changes of [
+    { pattern: { accepted: [], forbidden: ["TestBot"] } },
+    { verification: [{ type: "ip", ips: ["192.0.2.1"] }] },
+    { instances: { accepted: [], rejected: [] } },
+  ]) {
+    const result = validateFixture(t, {
+      categories: ["ai", "ai-agent"],
+      pattern: { accepted: [], forbidden: [] },
+      verification: [],
+      ...changes,
+    });
+    assert.equal(result.status, 1, `${JSON.stringify(changes)}: ${result.stderr}`);
+  }
+});
+
 test("rejects User-Agent instances for signature-only bots", (t) => {
   for (const instances of [
     { accepted: ["AnyBot/1"], rejected: [] },
