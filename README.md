@@ -37,7 +37,8 @@ To add a new bot to the list, you need to edit the `well-known-bots.json` file a
 
 1. **Create a new bot entry** with the required fields (see structure below)
 2. **Add User-Agent pattern(s)** when the bot publishes a stable User-Agent, or
-   leave both pattern arrays empty for a signature-only bot
+   leave both pattern arrays empty for a signature-only bot, a `botnet`, or a
+   browser-marker `ai-agent`
 3. **Add verification method(s)** if the bot provider supports verification
 4. **Add example User-Agent instances** when the bot has an accepted pattern
 5. **Run validation** to ensure your entry is correct: `node validate.ts --check`
@@ -91,7 +92,7 @@ Each entry in the JSON represents a specific bot or crawler and includes the fol
 - **`pattern`** (object): Regular expression patterns to match the bot's User-Agent
   - **`accepted`** (array): Regex patterns that must match for User-Agent identification;
     may be empty only when `verification` contains Web Bot Auth or Poppy, or
-    for a `botnet` entry, which has no `verification`
+    for a `botnet` or browser-marker `ai-agent` entry, which has no `verification`
   - **`forbidden`** (array): Regex patterns that, if matched, disqualify the User-Agent
 - **`verification`** (array): Methods for verifying the bot's authenticity (can be empty `[]` if not supported)
 
@@ -113,7 +114,7 @@ Each entry in the JSON represents a specific bot or crawler and includes the fol
   as Claude Code, keeps its vendor, because the vendor's model decides what it
   fetches.
 - **`url`** (string): Documentation URL for the bot
-- **`instances`** (object): Example User-Agent strings for testing; omit for signature-only bots
+- **`instances`** (object): Example User-Agent strings for testing; omit for signature-only and other patternless bots
   - **`accepted`** (array): User-Agent strings that should match the pattern
   - **`rejected`** (array): User-Agent strings that should not match
 - **`aliases`** (array): Alternative identifiers for the bot used in other data sources
@@ -142,7 +143,11 @@ an index.
 
 A coding agent that fetches from the developer's own machine, such as Claude
 Code, has no verification, because its IP address is never in the vendor's
-published ranges.
+published ranges. A browser-marker AI agent (such as `openai-codex-browser` or
+`anthropic-claude-chrome`) drives a standard browser with no distinct
+User-Agent, so its entry has empty `pattern` arrays, no `instances`, and no
+`verification`; client-side browser markers identify it instead, and it is never
+reported as verified.
 
 ## Verification Methods
 
@@ -205,7 +210,10 @@ User-Agent matching must never classify a request as that bot, and these
 entries cannot have `instances` because they have no User-Agent pattern to
 test. Most are signature-only, identified by Web Bot Auth or Poppy. A `botnet`
 entry is reputation-only instead: IP reputation data names it, and it has no
-verification at all. Existing entries
+verification at all. A browser-marker `ai-agent` entry has empty patterns, no
+`instances`, and no `verification`: it drives a standard browser with no
+distinct User-Agent, is identified by client-side browser markers rather than
+signatures or IP ranges, and is never reported as verified. Existing entries
 can combine Web Bot Auth with IP or DNS verification, as `google-agent` does.
 
 ### DNS Verification
