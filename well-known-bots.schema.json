@@ -136,6 +136,21 @@
                     "maxItems": 0
                   }
                 }
+              },
+              {
+                "description": "A browser-marker AI agent drives a standard browser with no distinct User-Agent and no cryptographic verification.",
+                "properties": {
+                  "categories": {
+                    "type": "array",
+                    "contains": {
+                      "const": "ai-agent"
+                    }
+                  },
+                  "verification": {
+                    "type": "array",
+                    "maxItems": 0
+                  }
+                }
               }
             ]
           }
